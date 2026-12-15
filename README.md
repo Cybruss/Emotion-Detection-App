@@ -1,49 +1,35 @@
-# 🎭 Emotion Detection System (NLP)
+# Emotion Detection from Text
 
-## 📋 Project Overview
-This project is a complete end-to-end Natural Language Processing (NLP) pipeline designed to identify and categorize human emotions from text. It was developed to fulfill the requirements of **Assignment 4** for the **Natural Language Processing** course (Spring 2026).
+A course project that classifies the emotional tone of text using a TF-IDF representation and a Multinomial Naive Bayes model, with a Gradio interface.
 
-The system specifically targets social media-style comments and classifies them into emotional categories such as **Joy, Sadness, Anger, Fear, or Surprise**.
+## Project files
 
----
+- `SP23_BCS_008_NLP_assignment_4.ipynb` — model development notebook
+- `Deployment/app.py` — Gradio application
+- `Deployment/requirements.txt` — Python dependencies
+- `Deployment/emotion_model.pkl` and `Deployment/tfidf_vectorizer.pkl` — serialized model artifacts (when present in the checkout)
 
-## 🚀 Deployment Links
-* **Live Web Application:** [https://huggingface.co/spaces/cybruss/emotion-detection-app](https://huggingface.co/spaces/cybruss/emotion-detection-app)
-* **GitHub Repository:** [https://github.com/Cybruss/Emotion-Detection-App.git](https://github.com/Cybruss/Emotion-Detection-App.git)
+## Run the app
 
----
+Requires Python 3.10 or later.
 
-## 🛠️ Technical Stack
-* **Algorithm:** Multinomial Naive Bayes (MNB).
-* **Feature Extraction:** TF-IDF Vectorization.
-* **Preprocessing:** Regex-based cleaning, lowercase normalization, and NLTK stopword removal.
-* **Deployment SDK:** Gradio (Modern UI components).
-* **Cloud Platform:** Hugging Face Spaces.
+```bash
+cd Deployment
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
 
----
+On Windows PowerShell, activate the environment with `.venv\\Scripts\\Activate.ps1`. Gradio prints the local URL when the app starts.
 
-## 📂 Project Structure & Files
-As per the assignment guidelines, the following files are included in the submission:
+The application loads the model and vectorizer from its working directory. Make sure both serialized files are present in `Deployment/` before running it. NLTK stopwords are downloaded by the app on first run.
 
-* **`Emotion_Detection_System.ipynb`**: The fully executed Jupyter Notebook containing the training pipeline.
-* **`sample_emotion_data.csv`**: A structured "toy dataset" of 100 instances used for development.
-* **`emotion_model.pkl`**: The serialized trained machine learning model.
-* **`tfidf_vectorizer.pkl`**: The saved TF-IDF vectorizer for consistent feature extraction.
-* **`app.py`**: The production script for the Gradio-based web interface.
+## Notes
 
----
+This is an educational text-classification project. Predictions are model outputs and should not be treated as a reliable assessment of a person's emotional state.
 
-## 📖 How to Test the Live App
-To verify the functionality of the live web application (Task 6)[cite: 31, 32]:
-1.  Visit the [Hugging Face Space](https://huggingface.co/spaces/cybruss/emotion-detection-app).
-2.  Input a sentence in the text box (e.g., *"I am absolutely thrilled with the results!"*).
-3.  Click **Analyze Emotion**.
-4.  The system will output a single-word detection (e.g., **JOY**).
+## Links
 
----
-
-## 👤 Developer Information
-* **Developer Name:** Maan 
-* **Institution:** COMSATS University Islamabad (Lahore Campus)
-* **Course:** Natural Language Processing
-* **Semester:** Spring 2026 
+- [Repository](https://github.com/Cybruss/Emotion-Detection-App)
+- [Gradio demo](https://huggingface.co/spaces/cybruss/emotion-detection-app)
